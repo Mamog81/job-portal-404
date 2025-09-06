@@ -2,22 +2,11 @@
 
 A RESTful API for a job portal application built with Express.js, MongoDB, and Redis.
 
-## Features
-
-- **User Management**: Registration, email verification, login, password reset
-- **Role-based Access**: Job seekers and employers with different permissions
-- **Job Management**: CRUD operations for job postings
-- **Applications**: Apply to jobs, manage applications
-- **File Uploads**: Resume and profile picture uploads
-- **Email Notifications**: Async email sending with Bull queues
-- **Pagination**: Efficient data pagination with caching
-- **Security**: JWT authentication, rate limiting, input validation
 
 ## Prerequisites
 
 - Node.js (v14 or higher)
 - MongoDB
-- Redis (optional, for queues and caching)
 
 ## Installation
 
@@ -39,7 +28,7 @@ npm install
 mkdir -p uploads/resumes uploads/profile_pictures uploads/company_logos
 ```
 
-5. Start MongoDB and Redis services
+5. Start MongoDB services
 
 6. Run the application:
 ```bash
@@ -57,8 +46,6 @@ npm start
 - `GET /api/users/verify-email` - Verify email address
 - `POST /api/users/login` - Login
 - `POST /api/users/logout` - Logout
-- `POST /api/users/password-reset` - Request password reset
-- `POST /api/users/password-reset/confirm` - Confirm password reset
 - `GET /api/users/me` - Get current user info
 
 ### Jobs
@@ -85,52 +72,3 @@ npm start
 - `POST /api/profiles/employer` - Create employer profile
 - `PUT /api/profiles/employer` - Update employer profile
 
-## File Uploads
-
-The API supports file uploads for:
-- Resumes (job seekers and applications)
-- Profile pictures (job seekers)
-- Company logos (employers)
-
-Files are stored in the `uploads/` directory with organized subdirectories.
-
-## Security Features
-
-- JWT-based authentication
-- Password hashing with bcrypt
-- Input validation and sanitization
-- Rate limiting
-- CORS protection
-- Security headers with Helmet
-- File upload restrictions
-
-## Background Jobs
-
-Email sending is handled asynchronously using Bull queues with Redis:
-- Email verification
-- Password reset notifications
-
-## Development
-
-To run in development mode with auto-reload:
-```bash
-npm run dev
-```
-
-## Testing
-
-```bash
-npm test
-```
-
-## Contributing
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Add tests for new features
-5. Submit a pull request
-
-## License
-
-This project is licensed under the MIT License.
